@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Financiero - TrackSecure S.A.C.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+            overflow: hidden;
+            color: #1e3a5f;
+        }
+        
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .slide {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            display: none;
+            animation: slideIn 0.5s ease-in-out;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2563eb;
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: #1e3a5f;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 36px;
+            color: #1e3a5f;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        h3 {
+            font-size: 24px;
+            color: #2563eb;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .nav-btn {
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #1e3a5f;
+            transform: scale(1.05);
+        }
+        
+        .nav-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+        
+        .slide-number {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: #f8fafc;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            z-index: 1001;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #10b981;
+            transition: width 0.3s ease;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid #2563eb;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37,99,235,0.1);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            color: #1e3a5f;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .highlight-green {
+            color: #10b981;
+        }
+        
+        .highlight-blue {
+            color: #2563eb;
+        }
+        
+        .highlight-amber {
+            color: #f59e0b;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: #1e3a5f;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        tr:hover {
+            background: #f8fafc;
+        }
+        
+        .chart-container {
+            width: 100%;
+            height: 400px;
+            margin-top: 30px;
+            position: relative;
+        }
+        
+        .icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 15px;
+            fill: #2563eb;
+        }
+        
+        .agenda-item {
+            padding: 20px;
+            margin: 15px 0;
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+            border-radius: 10px;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .agenda-item:hover {
+            transform: translateX(10px);
+            background: #e2e8f0;
+        }
+        
+        .metric-box {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .metric {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .metric-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+        
+        .metric-label {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+        
+        .success-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #10b981;
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .warning-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #f59e0b;
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .list-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8fafc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+                height: 90vh;
+            }
+            
+            h1 {
+                font-size: 32px;
+            }
+            
+            h2 {
+                font-size: 28px;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #2563eb 0%, #1e3a5f 100%);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+            margin: 0 auto 30px;
+        }
+        
+        .tracksecure-logo {
+            width: 180px;
+            height: 180px;
+            margin: 20px auto 30px;
+        }
+        
+        .center-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+        }
+        
+        .pie-chart {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #1e3a5f 0deg 111deg,
+                #2563eb 111deg 130deg,
+                #10b981 130deg 327deg,
+                #f59e0b 327deg 360deg
+            );
+            margin: 30px auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding: 20px;
+            margin: 20px 0;
+            background: #f8fafc;
+            border-radius: 10px;
+            width: 45%;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            margin-left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            margin-left: 55%;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #2563eb;
+            border-radius: 50%;
+            top: 25px;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -60px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    
+    <div class="presentation-container">
+        <!-- Slide 1: Portada -->
+        <div class="slide active">
+            <div class="slide-number">1 / 20</div>
+            <div class="center-content">
+                <img src="https://usmp.edu.pe/wp-content/uploads/2022/05/logousmp_60.svg" alt="USMP Logo" style="width: 250px; height: auto; margin-bottom: 20px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">
+                
+                <!-- Logo moderno de TrackSecure -->
+                <svg class="tracksecure-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#1e3a5f;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Círculo base con gradiente -->
+                    <circle cx="100" cy="100" r="90" fill="url(#logoGradient)" opacity="0.1"/>
+                    
+                    <!-- Icono de ubicación/pin estilizado -->
+                    <path d="M100 40 C75 40 55 60 55 85 C55 120 100 160 100 160 S145 120 145 85 C145 60 125 40 100 40 Z" 
+                          fill="url(#logoGradient)" opacity="0.9"/>
+                    
+                    <!-- Punto central del pin -->
+                    <circle cx="100" cy="85" r="15" fill="white" opacity="0.9"/>
+                    <circle cx="100" cy="85" r="8" fill="url(#accentGradient)"/>
+                    
+                    <!-- Líneas de tracking/ruta -->
+                    <path d="M40 130 L60 130" stroke="url(#accentGradient)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M70 130 L90 130" stroke="url(#accentGradient)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M110 130 L130 130" stroke="url(#accentGradient)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M140 130 L160 130" stroke="url(#accentGradient)" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                    
+                    <!-- Puntos de ruta -->
+                    <circle cx="60" cy="130" r="4" fill="url(#accentGradient)" opacity="0.8"/>
+                    <circle cx="140" cy="130" r="4" fill="url(#accentGradient)" opacity="0.8"/>
+                    
+                    <!-- Texto TrackSecure -->
+                    <text x="100" y="185" font-family="Arial, sans-serif" font-size="18" font-weight="700" 
+                          text-anchor="middle" fill="#1e3a5f">TrackSecure</text>
+                </svg>
+                
+                <h1>Estudio Financiero</h1>
+                <h2 class="highlight-blue">TrackSecure S.A.C.</h2>
+                <p class="subtitle">Sistema de Tracking para Delivery</p>
+                <div style="margin-top: 40px;">
+                    <p style="font-size: 18px; color: #64748b;">Formulación y Evaluación de Proyectos</p>
+                    <p style="font-size: 16px; color: #94a3b8; margin-top: 10px;">Universidad de San Martín de Porres</p>
+                    <p style="font-size: 16px; color: #94a3b8; margin-top: 5px;">Grupo 06 - Sección 2</p>
+                    <p style="font-size: 16px; color: #94a3b8; margin-top: 5px;">Noviembre 2025</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2: Agenda -->
+        <div class="slide">
+            <div class="slide-number">2 / 20</div>
+            <div class="slide-header">
+                <h2>Agenda de Presentación</h2>
+            </div>
+            <div class="agenda-item">
+                <strong>01.</strong> Inversión Inicial y Estructura de Activos
+            </div>
+            <div class="agenda-item">
+                <strong>02.</strong> Estructura de Financiamiento y WACC
+            </div>
+            <div class="agenda-item">
+                <strong>03.</strong> Proyecciones de Ventas e Ingresos
+            </div>
+            <div class="agenda-item">
+                <strong>04.</strong> Estructura de Costos y Gastos Operativos
+            </div>
+            <div class="agenda-item">
+                <strong>05.</strong> Flujo de Caja y Estados Financieros
+            </div>
+            <div class="agenda-item">
+                <strong>06.</strong> Evaluación Financiera - VAN, TIR, Payback
+            </div>
+            <div class="agenda-item">
+                <strong>07.</strong> Análisis de Sensibilidad y Riesgos
+            </div>
+            <div class="agenda-item">
+                <strong>08.</strong> Conclusiones y Recomendaciones
+            </div>
+        </div>
+        
+        <!-- Slide 3: Resumen Ejecutivo -->
+        <div class="slide">
+            <div class="slide-number">3 / 20</div>
+            <div class="slide-header">
+                <h2>TrackSecure - Resumen del Proyecto</h2>
+            </div>
+            <div class="two-column">
+                <div>
+                    <h3>¿Qué es TrackSecure?</h3>
+                    <p style="font-size: 18px; line-height: 1.8; color: #475569;">
+                        Sistema innovador de monitoreo y control de entregas en tiempo real para pequeñas empresas 
+                        en Lima Metropolitana. Nuestra plataforma permite optimizar las rutas de delivery, 
+                        reducir costos operativos y mejorar la satisfacción del cliente final.
+                    </p>
+                    
+                    <h3 style="margin-top: 30px;">Propuesta de Valor</h3>
+                    <div class="list-item">
+                        <div class="check-icon">✓</div>
+                        <span>Tracking en tiempo real con precisión GPS</span>
+                    </div>
+                    <div class="list-item">
+                        <div class="check-icon">✓</div>
+                        <span>Optimización automática de rutas</span>
+                    </div>
+                    <div class="list-item">
+                        <div class="check-icon">✓</div>
+                        <span>Reducción de 30% en tiempos de entrega</span>
+                    </div>
+                </div>
+                <div>
+                    <h3>Mercado Objetivo</h3>
+                    <div class="stat-card" style="margin-bottom: 20px;">
+                        <div class="stat-number highlight-blue">15,156</div>
+                        <div class="stat-label">Empresas Año 1</div>
+                    </div>
+                    
+                    <h3>Modelo de Negocio</h3>
+                    <div class="metric-box">
+                        <div class="metric">
+                            <div class="metric-value">S/ 50</div>
+                            <div class="metric-label">Plan Estándar/mes</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">S/ 80</div>
+                            <div class="metric-label">Plan Premium/mes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Inversión Inicial -->
+        <div class="slide">
+            <div class="slide-number">4 / 20</div>
+            <div class="slide-header">
+                <h2>Inversión Inicial del Proyecto</h2>
+            </div>
+            <div class="two-column">
+                <div>
+                    <h3>Distribución de la Inversión</h3>
+                    <div class="pie-chart"></div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #1e3a5f;"></div>
+                            <span>Activos Tangibles (31%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #2563eb;"></div>
+                            <span>Activos Intangibles (5%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #10b981;"></div>
+                            <span>Capital de Trabajo (55%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #f59e0b;"></div>
+                            <span>Imprevistos (9%)</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Inversión Total Requerida</h3>
+                    <div class="stat-card" style="margin-bottom: 30px;">
+                        <div class="stat-number highlight-green">S/ 446,317</div>
+                        <div class="stat-label">Inversión Total</div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th style="text-align: right;">Monto (S/)</th>
+                                <th style="text-align: right;">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Activos Tangibles</td>
+                                <td style="text-align: right;">138,003</td>
+                                <td style="text-align: right;">30.9%</td>
+                            </tr>
+                            <tr>
+                                <td>Activos Intangibles</td>
+                                <td style="text-align: right;">23,341</td>
+                                <td style="text-align: right;">5.2%</td>
+                            </tr>
+                            <tr>
+                                <td>Capital de Trabajo</td>
+                                <td style="text-align: right;">244,398</td>
+                                <td style="text-align: right;">54.8%</td>
+                            </tr>
+                            <tr>
+                                <td>Imprevistos (10%)</td>
+                                <td style="text-align: right;">40,574</td>
+                                <td style="text-align: right;">9.1%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Activos del Proyecto -->
+        <div class="slide">
+            <div class="slide-number">5 / 20</div>
+            <div class="slide-header">
+                <h2>Detalle de Activos del Proyecto</h2>
+            </div>
+            <div class="content-grid">
+                <div class="card">
+                    <h3 class="highlight-blue">Activos Tangibles</h3>
+                    <p style="font-size: 28px; font-weight: 700; color: #1e3a5f; margin: 20px 0;">S/ 138,003</p>
+                    <div class="list-item">
+                        <span>• Equipos de cómputo: S/ 95,000</span>
+                    </div>
+                    <div class="list-item">
+                        <span>• Mobiliario y enseres: S/ 28,000</span>
+                    </div>
+                    <div class="list-item">
+                        <span>• Equipos de oficina: S/ 15,003</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="highlight-blue">Activos Intangibles</h3>
+                    <p style="font-size: 28px; font-weight: 700; color: #1e3a5f; margin: 20px 0;">S/ 23,341</p>
+                    <div class="list-item">
+                        <span>• Desarrollo de software: S/ 10,000</span>
+                    </div>
+                    <div class="list-item">
+                        <span>• App Store & PlayStore: S/ 10,093</span>
+                    </div>
+                    <div class="list-item">
+                        <span>• Registros y licencias: S/ 3,249</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="highlight-green">Capital de Trabajo</h3>
+                    <p style="font-size: 28px; font-weight: 700; color: #1e3a5f; margin: 20px 0;">S/ 244,398</p>
+                    <div class="list-item">
+                        <span>• Costos operativos (3 meses): S/ 180,000</span>
+                    </div>
+                    <div class="list-item">
+                        <span>• Reserva de contingencia: S/ 64,398</span>
+                    </div>
+                    <div class="success-badge" style="margin-top: 10px;">54.8% del total</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #f0fdf4; border-radius: 10px; border-left: 4px solid #10b981;">
+                <p style="color: #166534; font-size: 16px;">
+                    <strong>Nota:</strong> El capital de trabajo representa más del 50% de la inversión, 
+                    asegurando liquidez operativa durante los primeros meses críticos del proyecto.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Estructura de Financiamiento -->
+        <div class="slide">
+            <div class="slide-number">6 / 20</div>
+            <div class="slide-header">
+                <h2>Estructura de Financiamiento</h2>
+            </div>
+            <div class="two-column">
+                <div>
+                    <h3>Fuentes de Financiamiento</h3>
+                    <div style="position: relative; height: 300px; margin: 30px 0;">
+                        <div style="position: absolute; bottom: 0; left: 20%; width: 100px; height: 90px; background: #f59e0b; border-radius: 10px 10px 0 0;">
+                            <div style="text-align: center; padding: 10px; color: white; font-weight: 600;">30%</div>
+                        </div>
+                        <div style="position: absolute; bottom: 0; left: 50%; width: 100px; height: 210px; background: #2563eb; border-radius: 10px 10px 0 0;">
+                            <div style="text-align: center; padding: 10px; color: white; font-weight: 600;">70%</div>
+                        </div>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #f59e0b;"></div>
+                            <span>Préstamo: S/ 133,895</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #2563eb;"></div>
+                            <span>Patrimonio: S/ 312,422</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Condiciones del Préstamo</h3>
+                    <div class="stat-card" style="margin-bottom: 20px;">
+                        <div class="stat-number highlight-amber">6.93%</div>
+                        <div class="stat-label">TEA - Tasa Efectiva Anual</div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Detalle</th>
+                                <th style="text-align: right;">Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Monto del préstamo</td>
+                                <td style="text-align: right;">S/ 133,895</td>
+                            </tr>
+                            <tr>
+                                <td>Plazo</td>
+                                <td style="text-align: right;">5 años</td>
+                            </tr>
+                            <tr>
+                                <td>Cuota anual</td>
+                                <td style="text-align: right;">S/ 32,115</td>
+                            </tr>
+                            <tr>
+                                <td>Total intereses</td>
+                                <td style="text-align: right;">S/ 29,434</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3 style="margin-top: 30px;">WACC - Costo Promedio de Capital</h3>
+                    <div class="metric-box">
+                        <div class="metric" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);">
+                            <div class="metric-value highlight-blue">12.63%</div>
+                            <div class="metric-label">WACC del Proyecto</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Tabla de Amortización -->
+        <div class="slide">
+            <div class="slide-number">7 / 20</div>
+            <div class="slide-header">
+                <h2>Cronograma de Amortización de Deuda</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Año</th>
+                        <th style="text-align: right;">Saldo Inicial</th>
+                        <th style="text-align: right;">Interés</th>
+                        <th style="text-align: right;">Amortización</th>
+                        <th style="text-align: right;">Cuota</th>
+                        <th style="text-align: right;">Saldo Final</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td style="text-align: right;">S/ 133,895</td>
+                        <td style="text-align: right;">S/ 9,279</td>
+                        <td style="text-align: right;">S/ 22,836</td>
+                        <td style="text-align: right;">S/ 32,115</td>
+                        <td style="text-align: right;">S/ 111,059</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td style="text-align: right;">S/ 111,059</td>
+                        <td style="text-align: right;">S/ 7,696</td>
+                        <td style="text-align: right;">S/ 24,419</td>
+                        <td style="text-align: right;">S/ 32,115</td>
+                        <td style="text-align: right;">S/ 86,640</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td style="text-align: right;">S/ 86,640</td>
+                        <td style="text-align: right;">S/ 6,004</td>
+                        <td style="text-align: right;">S/ 26,112</td>
+                        <td style="text-align: right;">S/ 32,115</td>
+                        <td style="text-align: right;">S/ 60,528</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td style="text-align: right;">S/ 60,528</td>
+                        <td style="text-align: right;">S/ 4,195</td>
+                        <td style="text-align: right;">S/ 27,921</td>
+                        <td style="text-align: right;">S/ 32,115</td>
+                        <td style="text-align: right;">S/ 32,607</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td style="text-align: right;">S/ 32,607</td>
+                        <td style="text-align: right;">S/ 2,260</td>
+                        <td style="text-align: right;">S/ 29,855</td>
+                        <td style="text-align: right;">S/ 32,115</td>
+                        <td style="text-align: right;">S/ 2,752</td>
+                    </tr>
+                    <tr style="background: #f8fafc; font-weight: 700;">
+                        <td>Total</td>
+                        <td style="text-align: right;">-</td>
+                        <td style="text-align: right;">S/ 29,434</td>
+                        <td style="text-align: right;">S/ 131,143</td>
+                        <td style="text-align: right;">S/ 160,577</td>
+                        <td style="text-align: right;">-</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="metric-box" style="margin-top: 40px;">
+                <div class="metric">
+                    <div class="metric-value">S/ 32,115</div>
+                    <div class="metric-label">Cuota Anual Fija</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">22%</div>
+                    <div class="metric-label">% Intereses del Total</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">5 años</div>
+                    <div class="metric-label">Período de Pago</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 8: Estructura de Personal -->
+        <div class="slide">
+            <div class="slide-number">8 / 20</div>
+            <div class="slide-header">
+                <h2>Estructura de Personal Optimizada</h2>
+            </div>
+            <div class="two-column">
+                <div>
+                    <h3>Evolución del Personal</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Puesto</th>
+                                <th>Año 1</th>
+                                <th>Año 3</th>
+                                <th>Año 5</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Desarrollador Senior</td>
+                                <td>1</td>
+                                <td>3</td>
+                                <td>5</td>
+                            </tr>
+                            <tr>
+                                <td>Desarrolladores</td>
+                                <td>3</td>
+                                <td>8</td>
+                                <td>13</td>
+                            </tr>
+                            <tr>
+                                <td>Soporte Técnico</td>
+                                <td>1</td>
+                                <td>3</td>
+                                <td>3</td>
+                            </tr>
+                            <tr>
+                                <td>Gerente General</td>
+                                <td>1</td>
+                                <td>1</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>Administrativos</td>
+                                <td>2</td>
+                                <td>4</td>
+                                <td>4</td>
+                            </tr>
+                            <tr>
+                                <td>Comercial</td>
+                                <td>1</td>
+                                <td>4</td>
+                                <td>6</td>
+                            </tr>
+                            <tr>
+                                <td>Apoyo</td>
+                                <td>2</td>
+                                <td>4</td>
+                                <td>4</td>
+                            </tr>
+                            <tr style="background: #f8fafc; font-weight: 700;">
+                                <td>Total</td>
+                                <td>11</td>
+                                <td>27</td>
+                                <td>36</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div>
+                    <h3>Costos de Personal</h3>
+                    <div class="stat-card" style="margin-bottom: 20px;">
+                        <div class="stat-number highlight-green">S/ 503,280</div>
+                        <div class="stat-label">Costo Anual Año 1</div>
+                    </div>
+                    
+                    <div style="margin: 30px 0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0;">
+                            <span>Año 1</span>
+                            <div style="flex: 1; height: 20px; background: #e2e8f0; margin: 0 15px; border-radius: 10px;">
+                                <div style="width: 35%; height: 100%; background: #2563eb; border-radius: 10px;"></div>
+                            </div>
+                            <span>S/ 503K</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0;">
+                            <span>Año 2</span>
+                            <div style="flex: 1; height: 20px; background: #e2e8f0; margin: 0 15px; border-radius: 10px;">
+                                <div style="width: 52%; height: 100%; background: #2563eb; border-radius: 10px;"></div>
+                            </div>
+                            <span>S/ 750K</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0;">
+                            <span>Año 3</span>
+                            <div style="flex: 1; height: 20px; background: #e2e8f0; margin: 0 15px; border-radius: 10px;">
+                                <div style="width: 75%; height: 100%; background: #2563eb; border-radius: 10px;"></div>
+                            </div>
+                            <span>S/ 1,080K</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0;">
+                            <span>Año 5</span>
+                            <div style="flex: 1; height: 20px; background: #e2e8f0; margin: 0 15px; border-radius: 10px;">
+                                <div style="width: 100%; height: 100%; background: #10b981; border-radius: 10px;"></div>
+                            </div>
+                            <span>S/ 1,440K</span>
+                        </div>
+                    </div>
+                    
+                    <div class="success-badge">Estructura optimizada para startup</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Proyección de Clientes -->
+        <div class="slide">
+            <div class="slide-number">9 / 20</div>
+            <div class="slide-header">
+                <h2>Proyección de Crecimiento de Clientes</h2>
+            </div>
+            
+            <div class="metric-box">
+                <div class="metric">
+                    <div class="metric-value highlight-blue">15,156</div>
+                    <div class="metric-label">Clientes Año 1</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">18,945</div>
+                    <div class="metric-label">Clientes Año 2</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">22,734</div>
+                    <div class="metric-label">Clientes Año 3</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value highlight-green">31,348</div>
+                    <div class="metric-label">Clientes Año 5</div>
+                </div>
+            </div>
+            
+            <table style="margin-top: 40px;">
+                <thead>
+                    <tr>
+                        <th>Año</th>
+                        <th>Plan Estándar</th>
+                        <th>Plan Premium</th>
+                        <th>Total Clientes</th>
+                        <th>Crecimiento %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Año 1</td>
+                        <td>8,083</td>
+                        <td>7,073</td>
+                        <td>15,156</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Año 2</td>
+                        <td>10,103</td>
+                        <td>8,842</td>
+                        <td>18,945</td>
+                        <td class="highlight-green">+25%</td>
+                    </tr>
+                    <tr>
+                        <td>Año 3</td>
+                        <td>12,375</td>
+                        <td>10,359</td>
+                        <td>22,734</td>
+                        <td class="highlight-green">+20%</td>
+                    </tr>
+                    <tr>
+                        <td>Año 4</td>
+                        <td>14,251</td>
+                        <td>11,893</td>
+                        <td>26,144</td>
+                        <td class="highlight-blue">+15%</td>
+                    </tr>
+                    <tr>
+                        <td>Año 5</td>
+                        <td>17,033</td>
+                        <td>14,315</td>
+                        <td>31,348</td>
+                        <td class="highlight-blue">+10%</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #f0f9ff; border-radius: 10px; border-left: 4px solid #2563eb;">
+                <p style="color: #1e3a5f; font-size: 16px;">
+                    <strong>Estrategia de Crecimiento:</strong> Captación agresiva en primeros años con tasas del 25%, 
+                    estabilizándose gradualmente hacia un crecimiento sostenible del 10% anual.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Slide 10: Proyección de Ingresos -->
+        <div class="slide">
+            <div class="slide-number">10 / 20</div>
+            <div class="slide-header">
+                <h2>Proyección de Ingresos</h2>
+            </div>
+            
+            <div class="two-column">
+                <div>
+                    <h3>Precios de Planes Mensuales</h3>
+                    <div class="content-grid" style="grid-template-columns: 1fr 1fr;">
+                        <div class="stat-card">
+                            <div class="stat-number">S/ 50</div>
+                            <div class="stat-label">Plan Estándar</div>
+                        </div>
+                        <div class="stat-card" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                            <div class="stat-number highlight-amber">S/ 80</div>
+                            <div class="stat-label">Plan Premium</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Distribución de Clientes</h3>
+                    <div style="margin: 20px 0;">
+                        <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                            <span>Plan Estándar</span>
+                            <span class="highlight-blue">53%</span>
+                        </div>
+                        <div style="height: 30px; background: #e2e8f0; border-radius: 15px; overflow: hidden;">
+                            <div style="width: 53%; height: 100%; background: #2563eb;"></div>
+                        </div>
+                    </div>
+                    <div style="margin: 20px 0;">
+                        <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                            <span>Plan Premium</span>
+                            <span class="highlight-amber">47%</span>
+                        </div>
+                        <div style="height: 30px; background: #e2e8f0; border-radius: 15px; overflow: hidden;">
+                            <div style="width: 47%; height: 100%; background: #f59e0b;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Ingresos Proyectados (Millones S/)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Año</th>
+                                <th style="text-align: right;">Ingresos Totales</th>
+                                <th style="text-align: right;">Crecimiento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Año 1</td>
+                                <td style="text-align: right;">S/ 11.64 M</td>
+                                <td style="text-align: right;">-</td>
+                            </tr>
+                            <tr>
+                                <td>Año 2</td>
+                                <td style="text-align: right;">S/ 14.55 M</td>
+                                <td style="text-align: right;" class="highlight-green">+25%</td>
+                            </tr>
+                            <tr>
+                                <td>Año 3</td>
+                                <td style="text-align: right;">S/ 17.82 M</td>
+                                <td style="text-align: right;" class="highlight-green">+22%</td>
+                            </tr>
+                            <tr>
+                                <td>Año 4</td>
+                                <td style="text-align: right;">S/ 20.51 M</td>
+                                <td style="text-align: right;" class="highlight-blue">+15%</td>
+                            </tr>
+                            <tr>
+                                <td>Año 5</td>
+                                <td style="text-align: right;">S/ 22.56 M</td>
+                                <td style="text-align: right;" class="highlight-blue">+10%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="stat-card" style="margin-top: 30px; background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);">
+                        <div class="stat-number highlight-green">S/ 87 M</div>
+                        <div class="stat-label">Ingresos Acumulados 5 Años</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 11: Estructura de Costos -->
+        <div class="slide">
+            <div class="slide-number">11 / 20</div>
+            <div class="slide-header">
+                <h2>Estructura de Costos Operativos</h2>
+            </div>
+            
+            <h3>Principales Rubros de Costos Anuales</h3>
+            <div class="content-grid">
+                <div class="card">
+                    <h3 class="highlight-blue">Personal</h3>
+                    <p style="font-size: 24px; font-weight: 700; margin: 15px 0;">S/ 503,280</p>
+                    <div class="warning-badge">Mayor costo operativo</div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="highlight-blue">Marketing</h3>
+                    <p style="font-size: 24px; font-weight: 700; margin: 15px 0;">S/ 80,000</p>
+                    <span style="color: #64748b;">Captación de clientes</span>
+                </div>
+                
+                <div class="card">
+                    <h3 class="highlight-blue">Infraestructura AWS</h3>
+                    <p style="font-size: 24px; font-weight: 700; margin: 15px 0;">S/ 60,000</p>
+                    <span style="color: #64748b;">Cloud computing</span>
+                </div>
+                
+                <div class="card">
+                    <h3 class="highlight-blue">Mantenimiento</h3>
+                    <p style="font-size: 24px; font-weight: 700; margin: 15px 0;">S/ 48,000</p>
+                    <span style="color: #64748b;">Aplicativo y sistemas</span>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">Evolución de Costos Totales</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th style="text-align: right;">Año 1</th>
+                        <th style="text-align: right;">Año 2</th>
+                        <th style="text-align: right;">Año 3</th>
+                        <th style="text-align: right;">Año 5</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Costo de Ventas</td>
+                        <td style="text-align: right;">S/ 175,000</td>
+                        <td style="text-align: right;">S/ 210,000</td>
+                        <td style="text-align: right;">S/ 250,000</td>
+                        <td style="text-align: right;">S/ 300,000</td>
+                    </tr>
+                    <tr>
+                        <td>Gastos Administrativos</td>
+                        <td style="text-align: right;">S/ 520,000</td>
+                        <td style="text-align: right;">S/ 580,000</td>
+                        <td style="text-align: right;">S/ 640,000</td>
+                        <td style="text-align: right;">S/ 750,000</td>
+                    </tr>
+                    <tr>
+                        <td>Personal</td>
+                        <td style="text-align: right;">S/ 600,000</td>
+                        <td style="text-align: right;">S/ 750,000</td>
+                        <td style="text-align: right;">S/ 900,000</td>
+                        <td style="text-align: right;">S/ 1,200,000</td>
+                    </tr>
+                    <tr>
+                        <td>Marketing</td>
+                        <td style="text-align: right;">S/ 80,000</td>
+                        <td style="text-align: right;">S/ 100,000</td>
+                        <td style="text-align: right;">S/ 120,000</td>
+                        <td style="text-align: right;">S/ 160,000</td>
+                    </tr>
+                    <tr style="background: #f8fafc; font-weight: 700;">
+                        <td>Total Egresos</td>
+                        <td style="text-align: right;">S/ 1,585,000</td>
+                        <td style="text-align: right;">S/ 1,895,000</td>
+                        <td style="text-align: right;">S/ 2,220,000</td>
+                        <td style="text-align: right;">S/ 2,810,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Slide 12: Flujo de Caja -->
+        <div class="slide">
+            <div class="slide-number">12 / 20</div>
+            <div class="slide-header">
+                <h2>Flujo de Caja Proyectado</h2>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th style="text-align: right;">Año 0</th>
+                        <th style="text-align: right;">Año 1</th>
+                        <th style="text-align: right;">Año 2</th>
+                        <th style="text-align: right;">Año 3</th>
+                        <th style="text-align: right;">Año 4</th>
+                        <th style="text-align: right;">Año 5</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ingresos</strong></td>
+                        <td style="text-align: right;">-</td>
+                        <td style="text-align: right;">11,639,688</td>
+                        <td style="text-align: right;">14,549,160</td>
+                        <td style="text-align: right;">17,822,760</td>
+                        <td style="text-align: right;">20,508,174</td>
+                        <td style="text-align: right;">22,558,991</td>
+                    </tr>
+                    <tr>
+                        <td><strong>(-) Egresos</strong></td>
+                        <td style="text-align: right;">-</td>
+                        <td style="text-align: right;">(1,585,000)</td>
+                        <td style="text-align: right;">(1,895,000)</td>
+                        <td style="text-align: right;">(2,220,000)</td>
+                        <td style="text-align: right;">(2,525,000)</td>
+                        <td style="text-align: right;">(2,810,000)</td>
+                    </tr>
+                    <tr style="background: #f0f9ff;">
+                        <td><strong>EBITDA</strong></td>
+                        <td style="text-align: right;">-</td>
+                        <td style="text-align: right;">10,054,688</td>
+                        <td style="text-align: right;">12,654,160</td>
+                        <td style="text-align: right;">15,602,760</td>
+                        <td style="text-align: right;">17,983,174</td>
+                        <td style="text-align: right;">19,748,991</td>
+                    </tr>
+                    <tr>
+                        <td>(-) Depreciación</td>
+                        <td style="text-align: right;">-</td>
+                        <td style="text-align: right;">(35,487)</td>
+                        <td style="text-align: right;">(35,487)</td>
+                        <td style="text-align: right;">(35,487)</td>
+                        <td style="text-align: right;">(35,487)</td>
+                        <td style="text-align: right;">(35,487)</td>
+                    </tr>
+                    <tr>
+                        <td>(-) Impuestos</td>
+                        <td style="text-align: right;">-</td>
+                        <td style="text-align: right;">(2,948,779)</td>
+                        <td style="text-align: right;">(3,722,509)</td>
+                        <td style="text-align: right;">(4,592,346)</td>
+                        <td style="text-align: right;">(5,294,568)</td>
+                        <td style="text-align: right;">(5,815,484)</td>
+                    </tr>
+                    <tr style="background: #dcfce7; font-weight: 700;">
+                        <td><strong>Flujo Neto</strong></td>
+                        <td style="text-align: right;">(446,317)</td>
+                        <td style="text-align: right;">7,105,909</td>
+                        <td style="text-align: right;">8,931,651</td>
+                        <td style="text-align: right;">11,010,414</td>
+                        <td style="text-align: right;">12,688,606</td>
+                        <td style="text-align: right;">13,936,997</td>
+                    </tr>
+                    <tr style="background: #fef3c7; font-weight: 700;">
+                        <td><strong>Flujo Acumulado</strong></td>
+                        <td style="text-align: right;">(446,317)</td>
+                        <td style="text-align: right;">6,659,592</td>
+                        <td style="text-align: right;">15,591,243</td>
+                        <td style="text-align: right;">26,601,657</td>
+                        <td style="text-align: right;">39,290,263</td>
+                        <td style="text-align: right;">53,227,260</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="metric-box" style="margin-top: 30px;">
+                <div class="metric">
+                    <div class="metric-value highlight-green">86.4%</div>
+                    <div class="metric-label">Margen EBITDA Año 1</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">87.5%</div>
+                    <div class="metric-label">Margen EBITDA Año 5</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value highlight-blue">S/ 53.2 M</div>
+                    <div class="metric-label">Flujo Acumulado Final</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 13: Estado de Resultados -->
+        <div class="slide">
+            <div class="slide-number">13 / 20</div>
+            <div class="slide-header">
+                <h2>Estado de Resultados Proyectado</h2>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th style="text-align: right;">Año 1</th>
+                        <th style="text-align: right;">Año 2</th>
+                        <th style="text-align: right;">Año 3</th>
+                        <th style="text-align: right;">Año 5</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ingresos por Ventas</strong></td>
+                        <td style="text-align: right;">11,639,688</td>
+                        <td style="text-align: right;">14,549,160</td>
+                        <td style="text-align: right;">17,822,760</td>
+                        <td style="text-align: right;">22,558,991</td>
+                    </tr>
+                    <tr>
+                        <td>(-) Costo de Ventas</td>
+                        <td style="text-align: right;">(175,000)</td>
+                        <td style="text-align: right;">(210,000)</td>
+                        <td style="text-align: right;">(250,000)</td>
+                        <td style="text-align: right;">(300,000)</td>
+                    </tr>
+                    <tr style="background: #f8fafc;">
+                        <td><strong>Utilidad Bruta</strong></td>
+                        <td style="text-align: right;">11,464,688</td>
+                        <td style="text-align: right;">14,339,160</td>
+                        <td style="text-align: right;">17,572,760</td>
+                        <td style="text-align: right;">22,258,991</td>
+                    </tr>
+                    <tr>
+                        <td>Margen Bruto %</td>
+                        <td style="text-align: right;" class="highlight-green">98.5%</td>
+                        <td style="text-align: right;" class="highlight-green">98.6%</td>
+                        <td style="text-align: right;" class="highlight-green">98.6%</td>
+                        <td style="text-align: right;" class="highlight-green">98.7%</td>
+                    </tr>
+                    <tr>
+                        <td>(-) Gastos Operativos</td>
+                        <td style="text-align: right;">(1,410,000)</td>
+                        <td style="text-align: right;">(1,685,000)</td>
+                        <td style="text-align: right;">(1,970,000)</td>
+                        <td style="text-align: right;">(2,510,000)</td>
+                    </tr>
+                    <tr style="background: #f0f9ff;">
+                        <td><strong>EBITDA</strong></td>
+                        <td style="text-align: right;">10,054,688</td>
+                        <td style="text-align: right;">12,654,160</td>
+                        <td style="text-align: right;">15,602,760</td>
+                        <td style="text-align: right;">19,748,991</td>
+                    </tr>
+                    <tr>
+                        <td>Margen EBITDA %</td>
+                        <td style="text-align: right;" class="highlight-blue">86.4%</td>
+                        <td style="text-align: right;" class="highlight-blue">87.0%</td>
+                        <td style="text-align: right;" class="highlight-blue">87.5%</td>
+                        <td style="text-align: right;" class="highlight-blue">87.5%</td>
+                    </tr>
+                    <tr>
+                        <td>(-) Depreciación</td>
+                        <td style="text-align: right;">(58,828)</td>
+                        <td style="text-align: right;">(35,487)</td>
+                        <td style="text-align: right;">(35,487)</td>
+                        <td style="text-align: right;">(35,487)</td>
+                    </tr>
+                    <tr>
+                        <td>(-) Impuestos (29.5%)</td>
+                        <td style="text-align: right;">(2,946,041)</td>
+                        <td style="text-align: right;">(3,720,238)</td>
+                        <td style="text-align: right;">(4,590,574)</td>
+                        <td style="text-align: right;">(5,814,817)</td>
+                    </tr>
+                    <tr style="background: #dcfce7; font-weight: 700;">
+                        <td><strong>Utilidad Neta</strong></td>
+                        <td style="text-align: right;">7,040,540</td>
+                        <td style="text-align: right;">8,890,739</td>
+                        <td style="text-align: right;">10,970,695</td>
+                        <td style="text-align: right;">13,896,427</td>
+                    </tr>
+                    <tr>
+                        <td>Margen Neto %</td>
+                        <td style="text-align: right;" class="highlight-green">60.5%</td>
+                        <td style="text-align: right;" class="highlight-green">61.1%</td>
+                        <td style="text-align: right;" class="highlight-green">61.5%</td>
+                        <td style="text-align: right;" class="highlight-green">61.6%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Slide 14: Indicadores de Rentabilidad -->
+        <div class="slide">
+            <div class="slide-number">14 / 20</div>
+            <div class="slide-header">
+                <h2>Indicadores de Rentabilidad del Proyecto</h2>
+            </div>
+            
+            <div class="content-grid" style="grid-template-columns: repeat(2, 1fr); gap: 40px;">
+                <div class="stat-card" style="padding: 40px; background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);">
+                    <h3 style="color: #166534; margin-bottom: 20px;">VAN - Valor Actual Neto</h3>
+                    <div class="stat-number highlight-green" style="font-size: 54px;">S/ 751,967</div>
+                    <div class="stat-label" style="margin-top: 15px;">Valor presente de flujos futuros</div>
+                    <div class="success-badge" style="margin-top: 15px;">PROYECTO VIABLE</div>
+                </div>
+                
+                <div class="stat-card" style="padding: 40px; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);">
+                    <h3 style="color: #1e3a5f; margin-bottom: 20px;">TIR - Tasa Interna de Retorno</h3>
+                    <div class="stat-number highlight-blue" style="font-size: 54px;">70%</div>
+                    <div class="stat-label" style="margin-top: 15px;">Rentabilidad del proyecto</div>
+                    <div style="margin-top: 15px; color: #2563eb;">TIR > WACC (12.63%)</div>
+                </div>
+                
+                <div class="stat-card" style="padding: 40px;">
+                    <h3 style="color: #64748b; margin-bottom: 20px;">Período de Recuperación</h3>
+                    <div class="stat-number" style="font-size: 48px;">2.2 años</div>
+                    <div class="stat-label" style="margin-top: 15px;">Payback Period</div>
+                    <div style="margin-top: 15px;">26 meses</div>
+                </div>
+                
+                <div class="stat-card" style="padding: 40px;">
+                    <h3 style="color: #64748b; margin-bottom: 20px;">WACC del Proyecto</h3>
+                    <div class="stat-number" style="font-size: 48px;">12.63%</div>
+                    <div class="stat-label" style="margin-top: 15px;">Costo de capital</div>
+                    <div style="margin-top: 15px;">Tasa de descuento</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 25px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-radius: 15px;">
+                <h3 style="color: #166534; margin-bottom: 15px;">Análisis de Viabilidad</h3>
+                <p style="font-size: 18px; line-height: 1.8; color: #15803d;">
+                    El proyecto presenta indicadores financieros <strong>excepcionales</strong>. 
+                    Con un VAN positivo de S/ 751,967 y una TIR del 70% que supera ampliamente el WACC de 12.63%, 
+                    el proyecto demuestra ser <strong>altamente rentable y viable</strong>. 
+                    La recuperación de la inversión en 2.2 años es muy atractiva para los inversionistas.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Slide 15: Punto de Equilibrio -->
+        <div class="slide">
+            <div class="slide-number">15 / 20</div>
+            <div class="slide-header">
+                <h2>Análisis del Punto de Equilibrio</h2>
+            </div>
+            
+            <div class="two-column">
+                <div>
+                    <h3>Datos para el Cálculo</h3>
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td>Precio promedio ponderado</td>
+                                <td style="text-align: right;">S/ 64/mes</td>
+                            </tr>
+                            <tr>
+                                <td>Costos fijos mensuales</td>
+                                <td style="text-align: right;">S/ 117,500</td>
+                            </tr>
+                            <tr>
+                                <td>Costos variables por cliente</td>
+                                <td style="text-align: right;">S/ 2.5/mes</td>
+                            </tr>
+                            <tr style="background: #f8fafc;">
+                                <td><strong>Margen de contribución</strong></td>
+                                <td style="text-align: right;"><strong>S/ 61.5</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="stat-card" style="margin-top: 30px;">
+                        <h3 style="color: #1e3a5f;">Punto de Equilibrio</h3>
+                        <div class="stat-number highlight-amber">1,911</div>
+                        <div class="stat-label">Clientes/mes</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Análisis de Break-Even</h3>
+                    <div style="position: relative; height: 300px; margin: 20px 0;">
+                        <!-- Gráfico simplificado del punto de equilibrio -->
+                        <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: #64748b;"></div>
+                        <div style="position: absolute; bottom: 0; left: 0; width: 2px; height: 100%; background: #64748b;"></div>
+                        
+                        <!-- Línea de costos fijos -->
+                        <div style="position: absolute; bottom: 40%; left: 0; width: 100%; height: 2px; background: #f59e0b;"></div>
+                        
+                        <!-- Línea de ingresos -->
+                        <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: #10b981; transform-origin: left bottom; transform: rotate(-20deg);"></div>
+                        
+                        <!-- Punto de equilibrio -->
+                        <div style="position: absolute; bottom: 40%; left: 30%; width: 20px; height: 20px; background: #ef4444; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 10px rgba(0,0,0,0.2);"></div>
+                        
+                        <div style="position: absolute; bottom: 45%; left: 30%; padding: 5px 10px; background: white; border-radius: 5px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                            <strong>Break-Even</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="list-item">
+                        <div class="check-icon">✓</div>
+                        <span>Meta Año 1: 15,156 clientes</span>
+                    </div>
+                    <div class="list-item">
+                        <div class="check-icon">✓</div>
+                        <span>Punto equilibrio: 1,911 clientes</span>
+                    </div>
+                    <div class="list-item">
+                        <div class="check-icon">✓</div>
+                        <span>Margen de seguridad: 693%</span>
+                    </div>
+                    
+                    <div class="success-badge" style="margin-top: 20px;">Se alcanza en el primer mes</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 16: Análisis de Sensibilidad -->
+        <div class="slide">
+            <div class="slide-number">16 / 20</div>
+            <div class="slide-header">
+                <h2>Análisis de Sensibilidad</h2>
+            </div>
+            
+            <h3>Escenarios de Evaluación</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th style="text-align: center;">Pesimista</th>
+                        <th style="text-align: center;">Realista</th>
+                        <th style="text-align: center;">Optimista</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Crecimiento Año 2</td>
+                        <td style="text-align: center;">15%</td>
+                        <td style="text-align: center;" class="highlight-blue">25%</td>
+                        <td style="text-align: center;">40%</td>
+                    </tr>
+                    <tr>
+                        <td>Precio Plan Estándar</td>
+                        <td style="text-align: center;">S/ 40</td>
+                        <td style="text-align: center;" class="highlight-blue">S/ 50</td>
+                        <td style="text-align: center;">S/ 60</td>
+                    </tr>
+                    <tr>
+                        <td>Precio Plan Premium</td>
+                        <td style="text-align: center;">S/ 65</td>
+                        <td style="text-align: center;" class="highlight-blue">S/ 80</td>
+                        <td style="text-align: center;">S/ 100</td>
+                    </tr>
+                    <tr>
+                        <td>Churn Rate</td>
+                        <td style="text-align: center;">15%</td>
+                        <td style="text-align: center;" class="highlight-blue">10%</td>
+                        <td style="text-align: center;">5%</td>
+                    </tr>
+                    <tr>
+                        <td>Costo AWS</td>
+                        <td style="text-align: center;">S/ 80,000</td>
+                        <td style="text-align: center;" class="highlight-blue">S/ 60,000</td>
+                        <td style="text-align: center;">S/ 45,000</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3 style="margin-top: 30px;">Resultados por Escenario</h3>
+            <div class="content-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="card" style="border-left-color: #ef4444;">
+                    <h3 style="color: #ef4444;">Pesimista</h3>
+                    <div style="margin: 20px 0;">
+                        <p style="font-size: 14px; color: #64748b;">VAN</p>
+                        <p style="font-size: 24px; font-weight: 700;">S/ 450,000</p>
+                    </div>
+                    <div style="margin: 20px 0;">
+                        <p style="font-size: 14px; color: #64748b;">TIR</p>
+                        <p style="font-size: 24px; font-weight: 700;">45%</p>
+                    </div>
+                    <div style="margin: 20px 0;">
+                        <p style="font-size: 14px; color: #64748b;">Payback</p>
+                        <p style="font-size: 24px; font-weight: 700;">2.8 años</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="border-left-color: #2563eb; background: #f0f9ff;">
+                    <h3 class="highlight-blue">Realista</h3>
+                    <div style="margin: 20px 0;">
+                        <p style="font-size: 14px; color: #64748b;">VAN</p>
+                        <p style="font-size: 28px; font-weight: 700;" class="highlight-blue">S/ 751,967</p>
+                    </div>
+                    <div style="margin: 20px 0;">
+                        <p style="font-size: 14px; color: #64748b;">TIR</p>
+                        <p style="font-size: 28px; font-weight: 700;" class="highlight-blue">70%</p>
+                    </div>
+                    <div style="margin: 20px 0;">
+                        <p style="font-size: 14px; color: #64748b;">Payback</p>
+                        <p style="font-size: 28px; font-weight: 700;" class="highlight-blue">2.2 años</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="border-left-color: #10b981;">
+                    <h3 class="highlight-green">Optimista</h3>
+                    <div style="margin: 20px 0;">
+                        <p style="font-size: 14px; color: #64748b;">VAN</p>
+                        <p style="font-size: 24px; font-weight: 700;">S/ 1,200,000</p>
+                    </div>
+                    <div style="margin: 20px 0;">
+                        <p style="font-size: 14px; color: #64748b;">TIR</p>
+                        <p style="font-size: 24px; font-weight: 700;">95%</p>
+                    </div>
+                    <div style="margin: 20px 0;">
+                        <p style="font-size: 14px; color: #64748b;">Payback</p>
+                        <p style="font-size: 24px; font-weight: 700;">1.6 años</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 17: Ratios Financieros -->
+        <div class="slide">
+            <div class="slide-number">17 / 20</div>
+            <div class="slide-header">
+                <h2>Dashboard de Ratios Financieros</h2>
+            </div>
+            
+            <div class="content-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="metric">
+                    <p style="font-size: 12px; color: #64748b; margin-bottom: 10px;">RENTABILIDAD</p>
+                    <div class="metric-value highlight-green">98.5%</div>
+                    <div class="metric-label">Margen Bruto</div>
+                </div>
+                <div class="metric">
+                    <p style="font-size: 12px; color: #64748b; margin-bottom: 10px;">RENTABILIDAD</p>
+                    <div class="metric-value highlight-blue">86.4%</div>
+                    <div class="metric-label">Margen EBITDA</div>
+                </div>
+                <div class="metric">
+                    <p style="font-size: 12px; color: #64748b; margin-bottom: 10px;">RENTABILIDAD</p>
+                    <div class="metric-value">60.5%</div>
+                    <div class="metric-label">Margen Neto</div>
+                </div>
+                <div class="metric">
+                    <p style="font-size: 12px; color: #64748b; margin-bottom: 10px;">RENTABILIDAD</p>
+                    <div class="metric-value">44.5%</div>
+                    <div class="metric-label">ROE Año 5</div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px;">Evolución de Ratios Clave</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ratio</th>
+                        <th style="text-align: center;">Año 1</th>
+                        <th style="text-align: center;">Año 2</th>
+                        <th style="text-align: center;">Año 3</th>
+                        <th style="text-align: center;">Año 5</th>
+                        <th style="text-align: center;">Meta</th>
+                        <th style="text-align: center;">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Margen Bruto</strong></td>
+                        <td style="text-align: center;">98.5%</td>
+                        <td style="text-align: center;">98.6%</td>
+                        <td style="text-align: center;">98.6%</td>
+                        <td style="text-align: center;">98.7%</td>
+                        <td style="text-align: center;">>95%</td>
+                        <td style="text-align: center;"><span class="success-badge">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Margen EBITDA</strong></td>
+                        <td style="text-align: center;">86.4%</td>
+                        <td style="text-align: center;">87.0%</td>
+                        <td style="text-align: center;">87.5%</td>
+                        <td style="text-align: center;">87.5%</td>
+                        <td style="text-align: center;">>70%</td>
+                        <td style="text-align: center;"><span class="success-badge">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ROE</strong></td>
+                        <td style="text-align: center;">17.5%</td>
+                        <td style="text-align: center;">28.0%</td>
+                        <td style="text-align: center;">35.1%</td>
+                        <td style="text-align: center;">44.5%</td>
+                        <td style="text-align: center;">>30%</td>
+                        <td style="text-align: center;"><span class="success-badge">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Razón Corriente</strong></td>
+                        <td style="text-align: center;">15.4</td>
+                        <td style="text-align: center;">18.9</td>
+                        <td style="text-align: center;">22.1</td>
+                        <td style="text-align: center;">29.3</td>
+                        <td style="text-align: center;">>2.0</td>
+                        <td style="text-align: center;"><span class="success-badge">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Deuda/Patrimonio</strong></td>
+                        <td style="text-align: center;">0.35</td>
+                        <td style="text-align: center;">0.27</td>
+                        <td style="text-align: center;">0.19</td>
+                        <td style="text-align: center;">0.01</td>
+                        <td style="text-align: center;"><0.5</td>
+                        <td style="text-align: center;"><span class="success-badge">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Slide 18: Análisis de Riesgos -->
+        <div class="slide">
+            <div class="slide-number">18 / 20</div>
+            <div class="slide-header">
+                <h2>Matriz de Riesgos del Proyecto</h2>
+            </div>
+            
+            <div class="content-grid">
+                <div class="card" style="border-left-color: #ef4444;">
+                    <h3 style="color: #ef4444;">Riesgo Alto</h3>
+                    <div class="list-item">
+                        <span><strong>Competencia:</strong> Entrada de grandes players</span>
+                    </div>
+                    <div style="margin-top: 15px; padding: 10px; background: #fef2f2; border-radius: 8px;">
+                        <p style="font-size: 14px;"><strong>Mitigación:</strong> Diferenciación por servicio personalizado y precio competitivo</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="border-left-color: #f59e0b;">
+                    <h3 style="color: #f59e0b;">Riesgo Medio</h3>
+                    <div class="list-item">
+                        <span><strong>Tecnológico:</strong> Fallas en infraestructura AWS</span>
+                    </div>
+                    <div style="margin-top: 15px; padding: 10px; background: #fef3c7; border-radius: 8px;">
+                        <p style="font-size: 14px;"><strong>Mitigación:</strong> SLA 99.9%, backups automáticos, redundancia</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="border-left-color: #10b981;">
+                    <h3 style="color: #10b981;">Riesgo Bajo</h3>
+                    <div class="list-item">
+                        <span><strong>Regulatorio:</strong> Cambios en normativa</span>
+                    </div>
+                    <div style="margin-top: 15px; padding: 10px; background: #dcfce7; border-radius: 8px;">
+                        <p style="font-size: 14px;"><strong>Mitigación:</strong> Asesoría legal permanente</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px;">Matriz de Impacto vs Probabilidad</h3>
+            <div style="position: relative; width: 100%; height: 300px; background: #f8fafc; border-radius: 10px; margin-top: 20px;">
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: #64748b;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; width: 2px; height: 100%; background: #64748b;"></div>
+                
+                <div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);">Probabilidad →</div>
+                <div style="position: absolute; left: 10px; top: 50%; transform: rotate(-90deg); transform-origin: center;">Impacto →</div>
+                
+                <!-- Cuadrantes -->
+                <div style="position: absolute; top: 20px; right: 20px; width: 40%; height: 40%; background: rgba(239, 68, 68, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                    <span style="color: #ef4444; font-weight: 600;">Alto Riesgo</span>
+                </div>
+                
+                <div style="position: absolute; bottom: 20px; left: 20px; width: 40%; height: 40%; background: rgba(16, 185, 129, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                    <span style="color: #10b981; font-weight: 600;">Bajo Riesgo</span>
+                </div>
+                
+                <!-- Puntos de riesgo -->
+                <div style="position: absolute; top: 80px; right: 100px; width: 15px; height: 15px; background: #ef4444; border-radius: 50%;" title="Competencia"></div>
+                <div style="position: absolute; top: 140px; right: 180px; width: 15px; height: 15px; background: #f59e0b; border-radius: 50%;" title="Tecnología"></div>
+                <div style="position: absolute; bottom: 100px; left: 150px; width: 15px; height: 15px; background: #10b981; border-radius: 50%;" title="Regulación"></div>
+            </div>
+        </div>
+        
+        <!-- Slide 19: Conclusiones -->
+        <div class="slide">
+            <div class="slide-number">19 / 20</div>
+            <div class="slide-header">
+                <h2>Conclusiones del Estudio Financiero</h2>
+            </div>
+            
+            <div class="list-item" style="padding: 25px; background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); border-radius: 15px;">
+                <div class="check-icon" style="background: #10b981;">1</div>
+                <div>
+                    <h3 style="margin-bottom: 10px;">Viabilidad Financiera Comprobada</h3>
+                    <p style="color: #475569;">El proyecto presenta un VAN de S/ 751,967 y TIR del 70%, superando ampliamente las expectativas mínimas de rentabilidad.</p>
+                </div>
+            </div>
+            
+            <div class="list-item" style="padding: 25px; margin-top: 20px;">
+                <div class="check-icon" style="background: #2563eb;">2</div>
+                <div>
+                    <h3 style="margin-bottom: 10px;">Recuperación Rápida de Inversión</h3>
+                    <p style="color: #475569;">Con un payback de 2.2 años, los inversionistas recuperan su capital en un período muy atractivo para el sector tecnológico.</p>
+                </div>
+            </div>
+            
+            <div class="list-item" style="padding: 25px; margin-top: 20px;">
+                <div class="check-icon" style="background: #2563eb;">3</div>
+                <div>
+                    <h3 style="margin-bottom: 10px;">Márgenes Operativos Excepcionales</h3>
+                    <p style="color: #475569;">Margen EBITDA superior al 86% demuestra la eficiencia operativa y escalabilidad del modelo SaaS.</p>
+                </div>
+            </div>
+            
+            <div class="list-item" style="padding: 25px; margin-top: 20px;">
+                <div class="check-icon" style="background: #2563eb;">4</div>
+                <div>
+                    <h3 style="margin-bottom: 10px;">Estructura de Capital Óptima</h3>
+                    <p style="color: #475569;">La combinación 30/70 deuda-patrimonio maximiza el retorno manteniendo un riesgo financiero controlado.</p>
+                </div>
+            </div>
+            
+            <div class="list-item" style="padding: 25px; margin-top: 20px;">
+                <div class="check-icon" style="background: #2563eb;">5</div>
+                <div>
+                    <h3 style="margin-bottom: 10px;">Resistencia a Escenarios Adversos</h3>
+                    <p style="color: #475569;">Incluso en escenario pesimista, el proyecto mantiene VAN positivo y TIR superior al 45%.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #1e3a5f; color: white; border-radius: 15px; text-align: center;">
+                <h3 style="color: white;">Recomendación Final</h3>
+                <p style="font-size: 18px; margin-top: 10px;">
+                    <strong>APROBACIÓN TOTAL DEL PROYECTO</strong> por su alta rentabilidad y bajo riesgo
+                </p>
+            </div>
+        </div>
+        
+        <!-- Slide 20: Recomendaciones -->
+        <div class="slide">
+            <div class="slide-number">20 / 20</div>
+            <div class="slide-header">
+                <h2>Recomendaciones y Próximos Pasos</h2>
+            </div>
+            
+            <h3>Acciones Inmediatas Recomendadas</h3>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3 style="color: #2563eb;">Mes 1-2</h3>
+                    <p>Gestión del préstamo bancario y constitución de la empresa</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3 style="color: #2563eb;">Mes 2-4</h3>
+                    <p>Desarrollo de MVP y contratación del equipo core</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3 style="color: #2563eb;">Mes 4-6</h3>
+                    <p>Lanzamiento beta con primeros 100 clientes piloto</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h3 style="color: #2563eb;">Mes 6-12</h3>
+                    <p>Escalamiento comercial para alcanzar 15,000 clientes</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">Factores Críticos de Éxito</h3>
+            <div class="content-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="list-item">
+                    <div class="check-icon">!</div>
+                    <span>Mantener costos de infraestructura bajo control</span>
+                </div>
+                <div class="list-item">
+                    <div class="check-icon">!</div>
+                    <span>Alcanzar meta de captación mensual de clientes</span>
+                </div>
+                <div class="list-item">
+                    <div class="check-icon">!</div>
+                    <span>Controlar churn rate por debajo del 10%</span>
+                </div>
+                <div class="list-item">
+                    <div class="check-icon">!</div>
+                    <span>Optimizar continuamente la plataforma</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; text-align: center; padding: 30px; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-radius: 15px;">
+                <h1 style="color: #1e3a5f; font-size: 36px; margin-bottom: 20px;">¡Gracias!</h1>
+                <p style="font-size: 20px; color: #2563eb; margin-bottom: 10px;">¿Preguntas?</p>
+                <p style="color: #64748b;">Grupo 06 - TrackSecure S.A.C.</p>
+                <p style="color: #94a3b8; margin-top: 10px;">contacto@tracksecure.pe</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+        <span id="slideInfo" style="padding: 0 20px; font-weight: 600; color: #1e3a5f;">1 / 20</span>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 20;
+        
+        function showSlide(n) {
+            const slides = document.getElementsByClassName('slide');
+            
+            if (n > totalSlides) {
+                currentSlide = totalSlides;
+            }
+            if (n < 1) {
+                currentSlide = 1;
+            }
+            
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+            }
+            
+            slides[currentSlide - 1].classList.add('active');
+            
+            // Update navigation
+            document.getElementById('slideInfo').textContent = `${currentSlide} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            
+            // Update progress bar
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+        
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+        
+        // Touch navigation for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', function(event) {
+            touchStartX = event.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', function(event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                changeSlide(1);  // Swipe left - next slide
+            }
+            if (touchEndX > touchStartX + 50) {
+                changeSlide(-1);  // Swipe right - previous slide
+            }
+        }
+        
+        // Initialize
+        showSlide(1);
+        
+        // Fullscreen toggle
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'f' || event.key === 'F') {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
